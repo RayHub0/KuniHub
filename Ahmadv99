@@ -1,0 +1,48 @@
+--[[
+    Combined KuniHub GUI + Obfuscated Loader
+    Place this file in your GitHub repository as CombinedKuniHub.lua.
+    The obfuscated loader is triggered by the extra button at the bottom of the GUI.
+--]]
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+
+-- GUI setup
+local gui = Instance.new("ScreenGui")
+gui.Name = "KuniHubPremiumGUI"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Main frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 256)
+frame.Position = UDim2.new(0.5, -110, 0.5, -128)
+frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+frame.BackgroundTransparency = 0.1
+frame.BorderSizePixel = 0
+frame.Parent = gui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+-- [ ... rest of your GUI setup code ... ]
+
+
+-- Button 6: Run Obfuscated Loader
+local button6 = createButton(frame, 210, "Run Obfuscated Loader")
+button6.MouseButton1Click:Connect(function()
+    button6.Text = "Loading..."
+    button6.BackgroundTransparency = 0.5
+    local success, err = pcall(function()
+        -- Paste your obfuscated loader code here (the huge 'return(function(...)local B=...' block)
+        return(function(...)local B={"\\108\\065\\083\\084..."} end)(...)
+        -- (Replace this line with your entire obfuscated code)
+    end)
+    button6.Text = success and "Loaded!" or "Failed!"
+    if not success then warn("[Kuni Hub] Error: "..tostring(err)) end
+    wait(2)
+    button6.Text = "Run Obfuscated Loader"
+    button6.BackgroundTransparency = 0
+end)
+
+-- [ ... rest of your minimize/exit/drag logic ... ]
